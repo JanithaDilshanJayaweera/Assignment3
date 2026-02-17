@@ -1,0 +1,26 @@
+package com.example.myapplication.data
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface TaskDao {
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(task: Task)
+
+    @Update
+    suspend fun update(task: Task)
+
+    @Delete
+    suspend fun delete(task: Task)
+
+    // Flow automatically updates the UI whenever the data changes
+    @Query("SELECT * FROM tasks_table ORDER BY id ASC")
+    fun getAllTasks(): Flow<List<Task>>
+}
